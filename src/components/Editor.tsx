@@ -3,7 +3,7 @@ import CodeMirror from "@uiw/react-codemirror";
 import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
 import { languages } from "@codemirror/language-data";
 import { EditorView } from "@codemirror/view";
-import { lightTheme, darkTheme } from "../lib/codemirror-theme";
+import { lightTheme, darkTheme, hermesTheme, vscodeTheme, catppuccinTheme } from "../lib/codemirror-theme";
 import type { Theme } from "../types";
 
 interface EditorProps {
@@ -31,10 +31,15 @@ export function Editor({ value, onChange, theme, onCursorChange, scrollToLine }:
     [onCursorChange]
   );
 
-  const themeExtensions = useMemo(
-    () => (theme === "dark" ? darkTheme : lightTheme),
-    [theme]
-  );
+  const themeExtensions = useMemo(() => {
+    switch (theme) {
+      case "dark": return darkTheme;
+      case "hermes": return hermesTheme;
+      case "vscode": return vscodeTheme;
+      case "catppuccin": return catppuccinTheme;
+      default: return lightTheme;
+    }
+  }, [theme]);
 
   // 预览区点击时，编辑器滚动到对应行
   useEffect(() => {

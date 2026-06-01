@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+/* ========== Light ========== */
 :root,
 [data-theme="light"] {
   --bg: #ffffff;
@@ -18,6 +19,7 @@
   --btn-hover: #e2e8f0;
 }
 
+/* ========== Dark ========== */
 [data-theme="dark"] {
   --bg: #000000;
   --bg-secondary: #111111;
@@ -33,6 +35,60 @@
   --scrollbar-track: transparent;
   --divider: #262626;
   --btn-hover: #1a1a1a;
+}
+
+/* ========== Hermes (奢华温暖: 深棕 + 金色 + 奶油白) ========== */
+[data-theme="hermes"] {
+  --bg: #faf6f1;
+  --bg-secondary: #f0e8df;
+  --fg: #2c1810;
+  --fg-secondary: #7a5c4f;
+  --border: #d4c4b0;
+  --accent: #c47d2b;
+  --toolbar-bg: #f0e8df;
+  --editor-bg: #faf6f1;
+  --preview-bg: #faf6f1;
+  --code-bg: #f0e8df;
+  --scrollbar-thumb: #c4b5a2;
+  --scrollbar-track: transparent;
+  --divider: #d4c4b0;
+  --btn-hover: #e8ddd0;
+}
+
+/* ========== VS Code Dark+ (经典深灰 + 蓝绿黄语法色) ========== */
+[data-theme="vscode"] {
+  --bg: #1e1e1e;
+  --bg-secondary: #252526;
+  --fg: #d4d4d4;
+  --fg-secondary: #858585;
+  --border: #3e3e3e;
+  --accent: #569cd6;
+  --toolbar-bg: #2d2d2d;
+  --editor-bg: #1e1e1e;
+  --preview-bg: #1e1e1e;
+  --code-bg: #2d2d2d;
+  --scrollbar-thumb: #424242;
+  --scrollbar-track: transparent;
+  --divider: #3e3e3e;
+  --btn-hover: #3e3e3e;
+}
+
+/* ========== Catppuccin Mocha (Neovim 热门主题: 柔和暖色) ========== */
+[data-theme="catppuccin"] {
+  --bg: #1e1e2e;
+  --bg-secondary: #181825;
+  --fg: #cdd6f4;
+  --fg-secondary: #6c7086;
+  --border: #313244;
+  --accent: #89b4fa;
+  --toolbar-bg: #181825;
+  --editor-bg: #1e1e2e;
+  --preview-bg: #1e1e2e;
+  --code-bg: #181825;
+  --scrollbar-thumb: #45475a;
+  --scrollbar-track: transparent;
+  --divider: #313244;
+  --btn-hover: #313244;
 }
 
 * {
@@ -202,3 +258,37 @@ body {
   background: transparent !important;
   padding: 0 !important;
 }
+
+/* Hermes highlight.js */
+[data-theme="hermes"] .preview .hljs-keyword { color: #8b3a62; }
+[data-theme="hermes"] .preview .hljs-string { color: #5a7a3a; }
+[data-theme="hermes"] .preview .hljs-number { color: #c47d2b; }
+[data-theme="hermes"] .preview .hljs-comment { color: #a08878; }
+[data-theme="hermes"] .preview .hljs-function { color: #2c1810; }
+[data-theme="hermes"] .preview .hljs-title { color: #2c1810; }
+[data-theme="hermes"] .preview .hljs-attr { color: #8b5e3c; }
+[data-theme="hermes"] .preview .hljs-built_in { color: #8b5e3c; }
+
+/* VS Code Dark+ highlight.js */
+[data-theme="vscode"] .preview .hljs-keyword { color: #569cd6; }
+[data-theme="vscode"] .preview .hljs-string { color: #ce9178; }
+[data-theme="vscode"] .preview .hljs-number { color: #b5cea8; }
+[data-theme="vscode"] .preview .hljs-comment { color: #6a9955; }
+[data-theme="vscode"] .preview .hljs-function { color: #dcdcaa; }
+[data-theme="vscode"] .preview .hljs-title { color: #dcdcaa; }
+[data-theme="vscode"] .preview .hljs-attr { color: #9cdcfe; }
+[data-theme="vscode"] .preview .hljs-built_in { color: #4ec9b0; }
+[data-theme="vscode"] .preview .hljs-type { color: #4ec9b0; }
+[data-theme="vscode"] .preview .hljs-literal { color: #569cd6; }
+
+/* Catppuccin Mocha highlight.js */
+[data-theme="catppuccin"] .preview .hljs-keyword { color: #cba6f7; }
+[data-theme="catppuccin"] .preview .hljs-string { color: #a6e3a1; }
+[data-theme="catppuccin"] .preview .hljs-number { color: #fab387; }
+[data-theme="catppuccin"] .preview .hljs-comment { color: #6c7086; }
+[data-theme="catppuccin"] .preview .hljs-function { color: #89b4fa; }
+[data-theme="catppuccin"] .preview .hljs-title { color: #89b4fa; }
+[data-theme="catppuccin"] .preview .hljs-attr { color: #f9e2af; }
+[data-theme="catppuccin"] .preview .hljs-built_in { color: #f38ba8; }
+[data-theme="catppuccin"] .preview .hljs-type { color: #f9e2af; }
+[data-theme="catppuccin"] .preview .hljs-literal { color: #fab387; }

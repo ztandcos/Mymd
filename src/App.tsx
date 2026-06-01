@@ -9,7 +9,7 @@ import { Preview } from "./components/Preview";
 import { SplitPane } from "./components/SplitPane";
 
 export default function App() {
-  const { theme, toggleTheme, ThemeContext: Ctx } = useThemeProvider();
+  const { theme, toggleTheme, setTheme, themes, ThemeContext: Ctx } = useThemeProvider();
   const {
     fileState,
     setContent,
@@ -88,7 +88,7 @@ export default function App() {
   }, [fileState.modified, saveFile]);
 
   return (
-    <Ctx.Provider value={{ theme, toggleTheme }}>
+    <Ctx.Provider value={{ theme, toggleTheme, setTheme, themes }}>
       <div className="h-screen flex flex-col" style={{ background: "var(--bg)", color: "var(--fg)" }}>
         <Toolbar
           fileName={fileName}

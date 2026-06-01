@@ -1,4 +1,4 @@
-export type Theme = "light" | "dark";
+export type Theme = "light" | "dark" | "hermes" | "vscode" | "catppuccin";
 
 export interface FileState {
   path: string | null;
