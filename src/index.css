@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="light"] {
+  --bg: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --fg: #1a1a1a;
+  --fg-secondary: #6b7280;
+  --border: #e5e7eb;
+  --accent: #3b82f6;
+  --toolbar-bg: #f1f5f9;
+  --editor-bg: #ffffff;
+  --preview-bg: #ffffff;
+  --code-bg: #f6f8fa;
+  --scrollbar-thumb: #d1d5db;
+  --scrollbar-track: transparent;
+  --divider: #e5e7eb;
+  --btn-hover: #e2e8f0;
+}
+
+[data-theme="dark"] {
+  --bg: #000000;
+  --bg-secondary: #111111;
+  --fg: #e5e5e5;
+  --fg-secondary: #9ca3af;
+  --border: #262626;
+  --accent: #60a5fa;
+  --toolbar-bg: #0a0a0a;
+  --editor-bg: #0d0d0d;
+  --preview-bg: #0d0d0d;
+  --code-bg: #1a1a1a;
+  --scrollbar-thumb: #404040;
+  --scrollbar-track: transparent;
+  --divider: #262626;
+  --btn-hover: #1a1a1a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fg-secondary);
+}
+
+/* Allotment divider */
+.split-view-view .sash-container .sash {
+  background: var(--divider) !important;
+}
+
+/* Preview prose styles */
+.preview {
+  padding: 1.5rem 2rem;
+  line-height: 1.75;
+  font-size: 15px;
+}
+
+.preview h1 {
+  font-size: 2em;
+  font-weight: 700;
+  margin: 0.67em 0;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border);
+}
+
+.preview h2 {
+  font-size: 1.5em;
+  font-weight: 600;
+  margin: 0.83em 0;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border);
+}
+
+.preview h3 {
+  font-size: 1.25em;
+  font-weight: 600;
+  margin: 1em 0;
+}
+
+.preview h4, .preview h5, .preview h6 {
+  font-weight: 600;
+  margin: 1em 0;
+}
+
+.preview p {
+  margin: 0 0 1em;
+}
+
+.preview a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.preview a:hover {
+  text-decoration: underline;
+}
+
+.preview blockquote {
+  border-left: 4px solid var(--border);
+  padding: 0.5em 1em;
+  margin: 1em 0;
+  color: var(--fg-secondary);
+  background: var(--bg-secondary);
+  border-radius: 0 4px 4px 0;
+}
+
+.preview ul, .preview ol {
+  padding-left: 2em;
+  margin: 0 0 1em;
+}
+
+.preview li {
+  margin: 0.25em 0;
+}
+
+.preview li input[type="checkbox"] {
+  margin-right: 0.5em;
+}
+
+.preview code {
+  font-family: "JetBrains Mono", "Fira Code", "SF Mono", "Cascadia Code", monospace;
+  font-size: 0.875em;
+  background: var(--code-bg);
+  padding: 0.2em 0.4em;
+  border-radius: 3px;
+}
+
+.preview pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1rem;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+
+.preview pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.85em;
+  line-height: 1.6;
+}
+
+.preview table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1em 0;
+}
+
+.preview th, .preview td {
+  border: 1px solid var(--border);
+  padding: 0.5em 0.75em;
+  text-align: left;
+}
+
+.preview th {
+  background: var(--bg-secondary);
+  font-weight: 600;
+}
+
+.preview hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.5em 0;
+}
+
+.preview img {
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+.preview strong {
+  font-weight: 600;
+}
+
+/* highlight.js overrides */
+.preview .hljs {
+  background: transparent !important;
+  padding: 0 !important;
+}
