@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useCallback, useRef, useEffect } from "react";
 import CodeMirror from "@uiw/react-codemirror";
 import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
 import { languages } from "@codemirror/language-data";
@@ -10,21 +10,48 @@ interface EditorProps {
   value: string;
   onChange: (value: string) => void;
   theme: Theme;
+  onCursorChange: (line: number) => void;
+  scrollToLine: number;
 }
 
-export function Editor({ value, onChange, theme }: EditorProps) {
+export function Editor({ value, onChange, theme, onCursorChange, scrollToLine }: EditorProps) {
+  const viewRef = useRef<EditorView | null>(null);
+
   const extensions = useMemo(
     () => [
       markdown({ base: markdownLanguage, codeLanguages: languages }),
       EditorView.lineWrapping,
+      EditorView.updateListener.of((update) => {
+        if (update.selectionSet) {
+          const line = update.state.doc.lineAt(update.state.selection.main.head);
+          onCursorChange(line.number);
+        }
+      }),
     ],
-    []
+    [onCursorChange]
   );
 
   const themeExtensions = useMemo(
     () => (theme === "dark" ? darkTheme : lightTheme),
     [theme]
   );
+
+  // 预览区点击时，编辑器滚动到对应行
+  useEffect(() => {
+    if (!viewRef.current || scrollToLine <= 0) return;
+    const view = viewRef.current;
+    const doc = view.state.doc;
+    if (scrollToLine > doc.lines) return;
+    const line = doc.line(scrollToLine);
+    view.dispatch({
+      effects: EditorView.scrollIntoView(line.from, { y: "start", yMargin: 50 }),
+      selection: { anchor: line.from },
+    });
+  }, [scrollToLine]);
+
+  const handleCreateEditor = useCallback((view: EditorView) => {
+    viewRef.current = view;
+  }, []);
 
   return (
     <div className="h-full overflow-hidden" style={{ background: "var(--editor-bg)" }}>
@@ -34,6 +61,7 @@ export function Editor({ value, onChange, theme }: EditorProps) {
         extensions={extensions}
         theme={themeExtensions}
         height="100%"
+        onCreateEditor={handleCreateEditor}
         basicSetup={{
           lineNumbers: true,
           highlightActiveLineGutter: true,
